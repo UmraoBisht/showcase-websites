@@ -1,0 +1,159 @@
+@font-face{font-family:Barlow;src:url('assets/display.ttf') format('truetype');font-weight:700;font-display:swap}@font-face{font-family:Manrope;src:url('assets/manrope.ttf') format('truetype');font-weight:400;font-display:swap}@font-face{font-family:Manrope;src:url('assets/manrope-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{font-family:Manrope,Arial,sans-serif;color:#681e2e;--header:82px}*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;min-height:100%;overflow-x:clip}body{background:#ffe9d4}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #a92538;outline-offset:5px}html{scrollbar-width:thin;scrollbar-color:#d06369 #f7d4c4}.header{position:fixed;top:0;left:0;right:0;height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5.6vw,92px);z-index:100;color:#681e2e;transition:color .4s ease,background .4s ease;gap:20px}.header.on-dark{color:#fff4de}.header.at-footer{background:#fff1df;color:#6a2223;box-shadow:0 4px 24px #8422180a}.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}.wordmark{font-family:Barlow,Impact,sans-serif;font-size:47px;line-height:.88;font-weight:700;letter-spacing:-2.5px;background:#d91b2d;color:#fff4df;padding:7px 15px 12px;clip-path:polygon(0 0,100% 5%,97% 90%,59% 100%,0 87%);border-radius:7px;transform:rotate(-2deg)}.brand-caption{font-size:11px;font-weight:700;line-height:1.15;letter-spacing:.02em}.header nav{display:flex;align-items:center;gap:clamp(20px,3.2vw,48px);font-size:14px;font-weight:700;white-space:nowrap}.header nav a{padding:14px 0;opacity:.66;position:relative}.header nav a[aria-current],.header nav a:hover{opacity:1}.header nav a[aria-current]::after{content:'';position:absolute;bottom:7px;left:0;right:0;height:1px;background:currentColor}.concept{font-size:10px;letter-spacing:.14em;font-weight:700;white-space:nowrap;opacity:.68}
+.story{position:relative;height:850vh;height:850svh}.stage{position:sticky;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#ffe6cd}.backdrop{position:absolute;inset:0;z-index:-5}.jam-bg{background:radial-gradient(ellipse at 72% 46%,#fff6df 0%,#ffe8d0 22%,transparent 55%),linear-gradient(125deg,#f8c5b5,#fce3cd 60%,#f5c3bc)}.ketchup-bg{opacity:0;background:radial-gradient(ellipse at 74% 50%,#ffab69 0%,#f66b48 25%,transparent 58%),linear-gradient(125deg,#a71920 0%,#d92c2b 56%,#fa7c49 100%)}.final-bg{opacity:0;background:radial-gradient(ellipse at 50% 72%,#fff9e9 0%,#ffe5c7 45%,#f5c3ac 100%)}.light-grain{position:absolute;inset:0;z-index:-2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.22' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.06;pointer-events:none}.world{position:absolute;inset:0;isolation:isolate;pointer-events:none}.layer{position:absolute;display:block;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;object-fit:contain;opacity:0;pointer-events:none}.ghost{position:absolute;font-family:Barlow,Impact,sans-serif;font-weight:700;white-space:nowrap;font-size:clamp(270px,32vw,680px);line-height:.75;letter-spacing:-.05em;color:#d1324440;left:38%;top:15%;z-index:0;opacity:0;pointer-events:none}.ghost#ghost-ketchup{color:#fae0bb28;font-size:clamp(210px,24vw,480px);left:24%;top:21%}.fruit{z-index:5;filter:drop-shadow(0 12px 15px #6b232324)}.shadow{z-index:1;border-radius:50%;background:radial-gradient(ellipse,#67192856 0%,#7f35301c 43%,transparent 72%);filter:blur(10px)}.pack{z-index:20;aspect-ratio:467/787;filter:drop-shadow(0 27px 25px #65202029)}.ketchup-pack{aspect-ratio:317/1005;z-index:21;filter:drop-shadow(0 28px 35px #55121355)}.pack-body,.cap,.mouth{position:absolute;display:block;width:100%;left:0;top:0;object-fit:contain;pointer-events:none}.pack-body{height:100%}.cap{z-index:4;transform-origin:center center}.jam-cap{height:11.56%}.ketchup-cap{height:5.77%}.mouth{z-index:3;opacity:0}.jam-pack .mouth{left:8%;width:84%;top:4.4%;height:16.5%;object-fit:fill}.ketchup-pack .mouth{left:28%;width:44%;top:2.7%;height:5.7%;object-fit:fill}.food{z-index:18;filter:drop-shadow(0 24px 21px #61252424)}.food-base{display:block;width:100%;height:100%;object-fit:contain}.spread{position:absolute;display:block;object-fit:contain;left:50%;top:45%;width:57%;height:57%;transform:translate(-50%,-50%);opacity:0}.food#toast .spread{left:51%;top:42.8%;width:73%;height:72%;object-fit:contain}.food#paratha .spread{left:50%;top:46.8%;width:58%;height:59%}.utensil{z-index:25;filter:drop-shadow(0 11px 12px #53222232)}.utensil-base{width:100%;height:100%;display:block;object-fit:contain}.utensil .dollop{position:absolute;object-fit:contain;left:22.7%;top:72.6%;width:34%;height:54%;transform:translate(-50%,-50%);opacity:0}.pour-stream{position:absolute;left:0;top:0;width:34px;height:100px;transform-origin:50% 0%;object-fit:fill;will-change:transform,opacity,clip-path;clip-path:inset(0 0 100% 0);z-index:30;opacity:0;pointer-events:none;filter:drop-shadow(1px 3px 2px #720e1550)}
+.copy-stack{position:absolute;inset:0;z-index:10;pointer-events:none}.scene-copy{position:absolute;left:clamp(28px,6.6vw,104px);top:27%;width:min(47%,640px);margin:0;color:#701d32;opacity:0;visibility:hidden;pointer-events:none}.scene-copy.scene-active{opacity:1;visibility:visible}.eyebrow{font-size:12px;letter-spacing:.19em;font-weight:700;margin:0 0 15px;text-transform:uppercase;line-height:1.45}.scene-copy h1,.scene-copy h2{font-family:Barlow,Impact,sans-serif;font-weight:700;font-size:clamp(76px,10.15vw,170px);line-height:.79;letter-spacing:-.027em;margin:0 0 22px}.scene-copy h1 span,.scene-copy h2 span{display:block;overflow:hidden;padding:.045em 0 .08em;margin:-.045em 0 -.08em}.scene-copy h1 b,.scene-copy h2 b{font-weight:700;display:block;will-change:transform}.scene-copy .accent{color:#cf283c}.description{font-size:clamp(15px,1.55vw,23px);line-height:1.5;font-weight:400;max-width:400px;margin:0;color:#67313b;letter-spacing:-.015em}.top-copy{top:13.8%;left:6.6%;max-width:45%}.top-copy h2{font-size:clamp(72px,8.8vw,142px)}.ketchup-copy{color:#fff3df}.ketchup-copy .accent{color:#ffe2a3}.ketchup-copy .description{color:#fff4dc}.final-copy{text-align:center;left:50%;top:13%;width:90%;max-width:none;transform:translateX(-50%);color:#722231}.final-copy h2{font-size:clamp(66px,8vw,130px);line-height:.78}.final-copy .description{margin:auto}.footer{position:relative;padding:65px 6.6vw;background:#fff1df;color:#6c2928;display:grid;grid-template-columns:1.5fr 1fr;gap:45px;align-items:end}.footer-title{display:block;font:700 clamp(49px,5.3vw,96px)/.9 Barlow,Impact,sans-serif;letter-spacing:-.02em;color:#b82a31}.footer p{font-size:13px;line-height:1.7;max-width:520px;margin:14px 0 0;color:#7a4a43}.footer-links{display:flex;flex-direction:column;align-items:flex-end;gap:13px;font-size:13px;font-weight:700}.footer-links a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.header{padding:0 4vw}.brand-caption{display:none}.concept{font-size:9px}.scene-copy{left:5vw}.scene-copy h1,.scene-copy h2{font-size:clamp(69px,10.7vw,120px)}.description{font-size:17px}.top-copy{left:5vw}.top-copy h2{font-size:clamp(64px,9vw,112px)}}
+@media(max-width:700px){:root{--header:65px}.header{gap:12px;padding:0 16px}.wordmark{font-size:36px;padding:5px 10px 9px}.header nav{font-size:11px;gap:16px;white-space:normal;text-align:center}.header nav a{max-width:95px}.concept{display:none}.story{height:790vh;height:790svh}.stage{min-height:480px}.ghost{font-size:64vw;left:2%;top:38%;opacity:0}.ghost#ghost-ketchup{font-size:46vw;left:0;top:41%}.scene-copy,.top-copy{width:90%;max-width:90%;left:5%;top:calc(var(--header) + 20px);text-align:center}.scene-copy h1,.scene-copy h2,.top-copy h2{font-size:clamp(52px,14vw,94px);line-height:.81;margin-bottom:12px;letter-spacing:-.02em}.eyebrow{font-size:9.5px;letter-spacing:.12em;margin-bottom:9px;line-height:1.3}.description{font-size:14px;line-height:1.3;max-width:95%;margin:0 auto}.final-copy{left:5%;top:calc(var(--header) + 16px);transform:none;width:90%}.final-copy h2{font-size:clamp(51px,12vw,86px)}.footer{grid-template-columns:1fr;padding:40px 22px;gap:22px}.footer-links{align-items:flex-start;font-size:12px;gap:11px}.footer p{font-size:12px}.fruit{filter:drop-shadow(0 10px 9px #6b232322)}}
+@media(max-width:370px){.header nav{font-size:10px;gap:10px}.scene-copy h1,.scene-copy h2{font-size:clamp(45px,13.5vw,67px)}.description{font-size:13px}}@media(max-height:640px) and (max-width:700px){.scene-copy,.top-copy{top:calc(var(--header) + 9px)}.scene-copy h1,.scene-copy h2{font-size:48px;margin-bottom:8px}.eyebrow{margin-bottom:6px}.description{font-size:12px}}@media(prefers-reduced-motion:reduce){.header{transition:none}.layer{will-change:auto}}
+
+@media(min-width:701px){.scene-copy[data-scene="pour"]{top:11.2%}.scene-copy[data-scene="pour"] h2{font-size:clamp(64px,8.2vw,130px)}}
+
+/* The front lip masks only the submerged bowl, without hiding the spoon handle. */
+#jam-front-rim{z-index:27;clip-path:inset(50% 0 0 0);object-fit:fill;filter:none;pointer-events:none}
+.utensil{z-index:26}
+@media(min-width:701px){.scene-copy[data-scene="pour"]{top:10.2%}.scene-copy[data-scene="pour"] h2{font-size:clamp(61px,7.8vw,124px)}}
+/* Give the pour-stage eyebrow, heading and supporting line distinct spacing. */
+.scene-copy[data-scene="pour"] .eyebrow{margin-bottom:22px}
+.scene-copy[data-scene="pour"] h2{margin-bottom:35px}
+@media(max-width:700px){.scene-copy[data-scene="pour"] .eyebrow{margin-bottom:13px}.scene-copy[data-scene="pour"] h2{margin-bottom:19px}}
+
+/* Short desktop viewports: center the pour copy below the fixed brand bar,
+   and reserve a separate visual zone under the final title for the bottle. */
+@media(min-width:701px){.scene-copy[data-scene="pour"]{top:calc(50% + var(--header)*.36);transform:translateY(-50%);max-width:44%}.scene-copy[data-scene="pour"] h2{font-size:clamp(54px,min(7.8vw,12vh),124px)}.final-copy{top:max(calc(var(--header) + 18px),13%)}.final-copy h2{font-size:clamp(52px,min(8vw,11vh),130px)}}
+@media(max-width:700px){.final-copy{top:calc(var(--header) + 16px)}.final-copy h2{font-size:clamp(38px,min(12vw,10vh),86px)}}
+/* One typography scale for all chapters: width AND height constrain the same
+   headline size, so short laptop windows never need individual ad-hoc sizes. */
+:root{--scene-title-size:clamp(50px,min(8.8vw,13vh),150px);--scene-body-size:clamp(15px,min(1.55vw,2.5vh),23px);--scene-text-gap:clamp(17px,3.1vh,29px);--scene-eyebrow-gap:clamp(10px,2.0vh,18px)}
+.scene-copy h1,.scene-copy h2,.scene-copy.top-copy h2,.scene-copy.final-copy h2,.scene-copy[data-scene="pour"] h2{font-size:var(--scene-title-size);margin-bottom:var(--scene-text-gap)}
+.scene-copy .description{font-size:var(--scene-body-size)}
+.scene-copy .eyebrow,.scene-copy[data-scene="pour"] .eyebrow{margin-bottom:var(--scene-eyebrow-gap)}
+
+@media(max-width:700px){:root{--scene-title-size:clamp(36px,min(12vw,10vh),82px);--scene-body-size:clamp(12px,min(3.65vw,2.5vh),16px);--scene-text-gap:clamp(9px,2vh,17px);--scene-eyebrow-gap:clamp(6px,1.5vh,12px)}}
+
+/* A single bold, editorial scale. Only truly height/width-constrained screens shrink it. */
+:root{--scene-title-size:clamp(76px,min(10.15vw,17.5vh),170px)}
+/* Center the actual text block inside a fixed-header-safe rectangular area.
+   No translation means the old chapter-specific top values cannot clip text. */
+@media(min-width:701px){
+ .scene-copy:not(.final-copy),.scene-copy.top-copy:not(.final-copy),.scene-copy[data-scene="pour"]{
+   position:absolute;left:clamp(28px,6.6vw,104px);right:auto;top:calc(var(--header) + 12px);bottom:24px;
+   width:min(47%,650px);max-width:none;height:auto;text-align:left;transform:none;
+   display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+ }
+ .scene-copy.final-copy{
+   position:absolute;left:5%;right:5%;top:calc(var(--header) + 12px);
+   bottom:auto;width:90%;max-width:none;height:auto;text-align:center;transform:none;
+   display:flex;flex-direction:column;align-items:center;
+ }
+ .scene-copy.final-copy h2{font-size:clamp(54px,min(8vw,12vh),140px);margin-bottom:clamp(12px,2.2vh,23px)}
+ .scene-copy.final-copy .description{margin:0 auto}
+}
+@media(min-width:701px) and (max-height:750px){:root{--scene-title-size:clamp(65px,min(10.15vw,15.5vh),138px)}}
+@media(min-width:701px) and (max-width:900px){:root{--scene-title-size:clamp(61px,min(10.15vw,15.5vh),138px)}}
+@media(max-width:700px){
+ :root{--scene-title-size:clamp(42px,min(14vw,10.7vh),90px)}
+ .scene-copy,.scene-copy.top-copy{top:calc(var(--header) + 10px);bottom:auto;text-align:left;left:6%;width:88%;max-width:88%;transform:none}
+ .scene-copy .description{margin:0;max-width:95%}
+ .scene-copy.final-copy{text-align:center;left:5%;width:90%;max-width:90%;transform:none}
+ .scene-copy.final-copy h2{font-size:clamp(38px,min(12vw,9.5vh),86px)}
+ .scene-copy.final-copy .description{margin:0 auto}
+}
+
+/* The exact brand wordmark travels from the loading scene to its header slot. */
+.intro-loader{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate;pointer-events:auto;overflow:hidden}
+.has-loader .intro-loader{display:grid;place-items:center}
+.intro-loader::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fff4df,#f7c7b3);z-index:-1;opacity:var(--loader-bg,1)}
+.has-loader .header .wordmark{visibility:hidden}
+.loader-mark{display:inline-block;font-size:clamp(82px,13vw,180px);letter-spacing:-.055em;transform:rotate(-2deg);padding:.13em .29em .24em;will-change:transform}
+.loader-progress{position:absolute;top:calc(50% + clamp(70px,9vw,125px));width:110px;height:2px;border-radius:2px;background:#701d3220;overflow:hidden}
+.loader-progress::before{content:"";display:block;width:100%;height:100%;background:#d91b2d;transform-origin:left center;animation:load-progress .8s ease-out both}
+@keyframes load-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.intro-loader,.has-loader .intro-loader{display:none}.has-loader .header .wordmark{visibility:visible}}
+
+/* Tall, narrow desktops have less horizontal room for the spread grouping.
+   Keep the same editorial scale across every main chapter, avoiding a collision. */
+@media(min-width:701px) and (max-aspect-ratio:8/5){:root{--scene-title-size:clamp(61px,min(8.8vw,15.5vh),148px)}}
+
+/* Food editorial type: locally bundled, OFL-licensed Fraunces and DM Sans.
+   Brand mark and ghost word graphics intentionally retain the original artwork style. */
+@font-face{font-family:Fraunces;src:url("assets/fraunces-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("assets/fraunces-bold-italic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:DM Sans;src:url("assets/dmsans-regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:DM Sans;src:url("assets/dmsans-bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{font-family:"DM Sans",Manrope,Arial,sans-serif;--scene-title-size:clamp(70px,min(9.2vw,15vh),145px)}
+.scene-copy h1,.scene-copy h2,.scene-copy.top-copy h2,.scene-copy.final-copy h2,.scene-copy[data-scene="pour"] h2{
+ font-family:Fraunces,Georgia,serif;font-weight:700;line-height:.97;letter-spacing:-.052em;
+}
+.scene-copy h1 span,.scene-copy h2 span{padding:.06em .09em .15em 0;margin:-.06em -.09em -.15em 0}
+.scene-copy .accent{font-style:italic;letter-spacing:-.055em}
+.scene-copy .description{line-height:1.45;letter-spacing:-.012em;max-width:min(390px,100%);text-wrap:pretty}
+.footer-title{font-family:Fraunces,Georgia,serif}
+@media(min-width:701px) and (max-height:750px){:root{--scene-title-size:clamp(62px,min(9.2vw,14vh),136px)}}
+@media(min-width:701px) and (max-aspect-ratio:8/5){:root{--scene-title-size:clamp(59px,min(7.8vw,14vh),128px)}}
+@media(min-width:701px){.scene-copy.final-copy h2{font-size:clamp(50px,min(7.8vw,10.5vh),125px);line-height:.95}}
+@media(max-width:700px){
+ :root{--scene-title-size:clamp(38px,min(12.2vw,8.7vh),78px)}
+ .scene-copy h1,.scene-copy h2{line-height:.94}
+ .scene-copy .description{max-width:min(305px,95%)}
+ .scene-copy.final-copy h2{font-size:clamp(33px,min(10.7vw,8.8vh),66px)}
+}
+
+/* Continuous, scroll-scrubbed original footage. Its peach tabletop palette
+   fades into the stage, rather than displaying a standalone rectangular player. */
+.action-bg{opacity:0;background:radial-gradient(ellipse at 73% 47%,#ffdec2 0%,#f5c5a5 42%,transparent 77%),linear-gradient(115deg,#f7c9aa,#f5d1b5 60%,#e9b498);z-index:-4}
+.action-footage{position:absolute;inset:0;pointer-events:none;z-index:8;isolation:isolate}
+.food-action-video{
+ position:absolute;width:min(64vw,calc((100svh - var(--header) - 20px)*1.7778));height:auto;aspect-ratio:16/9;
+ top:calc(52% + var(--header)*.17);right:0;transform:translateY(-50%);object-fit:contain;opacity:0;visibility:hidden;
+ mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 98%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);
+ mask-composite:intersect;pointer-events:none;will-change:opacity;
+}
+.stage[data-action-tone="warm"] .ketchup-copy{color:#701d32}
+.stage[data-action-tone="warm"] .ketchup-copy .accent{color:#cf283c}
+.stage[data-action-tone="warm"] .ketchup-copy .description{color:#67313b}
+.ketchup-copy,.ketchup-copy .accent,.ketchup-copy .description{transition:color .2s linear}
+@media(min-width:701px) and (max-aspect-ratio:8/5){.food-action-video{width:65vw;right:0}}
+@media(max-width:700px){
+ .food-action-video{width:100%;right:0;top:65%;transform:translateY(-50%);
+ mask-image:linear-gradient(to right,transparent 0,#000 2%,#000 98%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 93%,transparent 100%)}
+}
+@media(prefers-reduced-motion:reduce){.ketchup-copy,.ketchup-copy .accent,.ketchup-copy .description{transition:none}}
+
+/* Extend the matching colors of the actual clip's photographic background
+   beyond all four visual edges. The interpolated matte contains no product. */
+.action-footage{--frame-width:min(64vw,calc((100svh - var(--header) - 20px)*1.7778));--frame-y:calc(52% + var(--header)*.17);overflow:hidden}
+.food-action-video{width:var(--frame-width);top:var(--frame-y);z-index:2}
+.action-matte{position:absolute;width:calc(var(--frame-width)*3);height:auto;max-width:none;top:var(--frame-y);right:calc(var(--frame-width)*-1);transform:translateY(-50%);opacity:0;visibility:hidden;pointer-events:none;z-index:1}
+@media(min-width:701px) and (max-aspect-ratio:8/5){.action-footage{--frame-width:65vw}}
+@media(max-width:700px){.action-footage{--frame-width:100%;--frame-y:65%}}
+
+/* Fraunces italic has deep descenders; the animated line masks leave room for them. */
+.scene-copy h1 span,.scene-copy h2 span{padding-bottom:.29em;margin-bottom:-.29em}
+
+/* Preserve the original image timeline if a browser cannot decode a supplied clip. */
+.stage[data-footage-fallback="true"] .world{opacity:1!important;visibility:visible!important}.stage[data-footage-fallback="true"] .action-footage,.stage[data-footage-fallback="true"] .action-bg{opacity:0!important;visibility:hidden!important}
+
+/* Source-video frames are rendered directly, independent of MP4 streaming/ranges.
+   A low-resolution atlas is immediately available; high-resolution frames load
+   around the current scroll position. The original MP4 is a decoder fallback. */
+#jam-video-layer{background:url("assets/jam-action-poster.webp") center/contain no-repeat}
+#ketchup-video-layer{background:url("assets/ketchup-action-poster.webp") center/contain no-repeat}
+.sequence-canvas,.sequence-fallback{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sequence-fallback{visibility:hidden}
+.food-action-video.use-video .sequence-fallback{visibility:visible}
+.food-action-video.use-video .sequence-canvas{visibility:hidden}
+
+/* Keep the source poster visible until the first actual canvas frame arrives. */
+.sequence-canvas{visibility:hidden}.food-action-video[data-frame] .sequence-canvas{visibility:visible}.food-action-video.use-video .sequence-canvas{visibility:hidden}
+
+/* Independent line slots. Vertical masks must never overlap, including when
+   reversing the scene change. Horizontal breathing room preserves the italic
+   overhang; the proper line box plus bottom allowance preserves descenders. */
+.scene-copy :is(h1,h2)>.headline-line{
+ display:block;overflow:hidden;isolation:isolate;position:relative;
+ padding:0 .12em .13em .13em;margin:0 -.12em 0 -.13em;
+}
+.scene-copy .headline-line>b{display:block;line-height:1.02;will-change:transform,opacity}
+.scene-copy:not(.final-copy) :is(h1,h2){margin-bottom:max(8px,calc(var(--scene-text-gap) - .12em))}
+.scene-copy.final-copy .headline-line:first-child{padding-bottom:0}
+@media(min-width:701px){.scene-copy.final-copy h2{margin-bottom:max(8px,calc(clamp(12px,2.2vh,23px) - .1em))}}
