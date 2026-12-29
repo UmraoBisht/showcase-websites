@@ -1,0 +1,44 @@
+@media(min-width:761px){
+.lineup{top:20%;left:0;right:40%}
+.lineup button{left:calc(27% + var(--d)*22%);height:calc(100% - var(--a)*15%)}
+.lineup button:has(.focus){height:118%;width:42%;left:29%}
+#s2 .heading{position:relative;z-index:3}
+#s2 h2{font-size:3.5vw}
+#s3 .gallery{inset:20% 0 13%}
+#s3 .panel{transform:translate(calc(var(--d)*117%),calc(var(--d)*-6%)) rotateY(calc(var(--d)*-28deg)) rotateZ(-5deg)}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+.woman{height:59%;width:60%;bottom:17%}.hero h1{top:10%}.detail,.introcopy{bottom:7%}
+header{width:99%;gap:.2em}.store{display:none}
+.bottom{left:3%}.lineup{top:23%}.pieces{height:63%;top:15%}.weaver{top:22%;bottom:20%}
+#s9 h1{top:18%}
+}
+@media(max-width:760px){
+#s4 .arrows{top:14%}.filters{position:absolute;top:21%;margin:0;left:4%;right:4%;justify-content:center}
+#s3 .arrows{top:13%}.detail .dots{bottom:16vh}
+.arches:has(.arch:first-child.active){padding-left:32%}.arches:has(.arch:last-child.active){padding-right:32%}
+#s5 .rail{transform:none}
+}
+@media(max-width:760px) and (max-height:680px){
+.hero h1{top:56px;font-size:min(11vw,7vh)}.woman{top:calc(58px + 13vh);height:calc(87% - 176px)}
+.detail .dots{bottom:10vh}.detail{bottom:10%}.detail .actions{bottom:25%}
+#s2 .heading+ p{margin:.4em 0}.lineup{top:18%;bottom:34%}.pieces{inset:66% 3% 16%}
+#s4 .arrows{top:15%}.filters{top:22%}.weaver{top:30%;bottom:25%}.weavebottom{bottom:2%}
+}
+@media(prefers-reduced-motion:no-preference){
+.drawer[open]{animation:slidein .32s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+#s6.visible img,.story img{animation:drift 5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(.92)}to{transform:scale(1)}}
+section:not(.visible) *{animation-play-state:paused!important}
+}
+@media(min-width:761px){
+.lineup{overflow:visible;clip-path:inset(-24% 0 0)}
+.lineup button:has(.focus){left:32%}
+#s2 .heading,#s2>p{pointer-events:none}
+}
+@media(max-width:760px){.pieces{overscroll-behavior-x:contain}#s2{touch-action:auto}.lineup{touch-action:pan-y}}
+#s6 .panel{z-index:calc(8 - var(--a))}
+#s0 .fabric,#s9 .fabric{animation-name:silkLight}
+@keyframes silkLight{to{opacity:.90}}
+

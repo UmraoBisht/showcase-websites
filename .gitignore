@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+Aruvi/build/
+# Local-only showreel (not required for website deployment)
+Kissan/Kissan_Immersive_Website_Showreel.mp4

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ARUVI · Handwoven silks</title>
+    <link rel="preload" as="image" href="assets/lead.webp" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="phone.css" />
+    <link rel="stylesheet" href="atelier.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="interactive.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (location.protocol === 'file:') {
+        document.write('<script src="build/local-textures.js"><\/script>')
+      }
+    </script>
+    <script src="build/aruvi.js"></script>
+  </body>
+</html>

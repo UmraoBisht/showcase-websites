@@ -1,0 +1,834 @@
+/* The animated layers sit over a complete static version of each scene. */
+body.sleeping *,
+section:not(.visible) * {
+  animation-play-state: paused !important;
+}
+section {
+  touch-action: pan-y pinch-zoom;
+}
+section button {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+section canvas {
+  pointer-events: none;
+}
+canvas.failed {
+  display: none !important;
+}
+#intro,
+#intro div,
+#intro:before,
+#intro:after {
+  animation: none;
+}
+#intro {
+  overflow: hidden;
+  isolation: isolate;
+}
+#intro:before {
+  display: none;
+}
+#intro:after {
+  animation: thread 920ms both;
+  z-index: 1;
+}
+#intro > div {
+  color: #4f1724;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+#intro > div > svg {
+  width: 100%;
+  overflow: visible;
+}
+#intro .veil {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  background: #72091c url(assets/end.webp) center/100% 100%;
+  animation: dropSilk 0.78s 2.1s both;
+  overflow: hidden;
+}
+#intro .veil span {
+  position: absolute;
+  left: 0;
+  bottom: 8%;
+  background: #410415;
+  color: #e7bf76;
+  padding: 0.48em 0;
+  white-space: nowrap;
+  font: 700 2.3vw Georgia;
+  animation: ticker 38s linear infinite;
+}
+#intro > div > svg > path {
+  stroke: var(--red);
+  stroke-dasharray: 1;
+  fill-opacity: 0;
+  transform-origin: center;
+  animation: sew 1.2s both;
+}
+#intro tspan {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: toss 0.56s both;
+}
+.established {
+  display: flex;
+  gap: 0.28em;
+  font: 500 clamp(13px, 2vw, 25px) Georgia;
+  letter-spacing: 0.16em;
+  margin-top: 0.65em;
+  animation: riseYear 0.45s 1.3s both;
+}
+.established span {
+  overflow: hidden;
+  width: 0.6em;
+  height: 1.1em;
+}
+.established i {
+  display: block;
+  word-break: break-all;
+  line-height: 1.1em;
+  font-style: normal;
+  letter-spacing: 0;
+  animation: rollYear 0.85s both;
+}
+.seal {
+  position: absolute;
+  right: -4%;
+  top: -7%;
+  width: 19%;
+  color: #ffda86;
+  animation: sealStamp 0.4s 1.86s both;
+}
+.seal:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  animation: pulse 0.65s 2s both;
+}
+#intro > div {
+  animation: knock 0.45s 2s both;
+}
+@keyframes sew {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+    scale: 1 0.65;
+  }
+  78% {
+    scale: 1.06 1.09;
+    fill-opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: #ecc780;
+    fill-opacity: 1;
+  }
+}
+@keyframes toss {
+  0% {
+    opacity: 0;
+    transform: translateY(-39px) scale(0.4, 1.8);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.1, 0.9);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes riseYear {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+}
+@keyframes rollYear {
+  to {
+    translate: 0 calc(-1.1em * var(--digit));
+  }
+}
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    scale: 2.5;
+  }
+  53% {
+    opacity: 1;
+    scale: 0.87;
+  }
+  80% {
+    scale: 1.05;
+  }
+}
+@keyframes pulse {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    scale: 2;
+  }
+}
+@keyframes knock {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -2px 5px;
+  }
+  55% {
+    translate: 1px -2px;
+  }
+}
+@keyframes dropSilk {
+  0% {
+    transform: translateY(-101%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+#s0 .hero canvas,
+#s9 > canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+#s0 .hero canvas.ready,
+#s9 > canvas.ready {
+  opacity: 1;
+}
+#s9 > canvas.ready + .fabric {
+  visibility: hidden;
+}
+#s0 .hero {
+  isolation: isolate;
+}
+.crease {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 21%;
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #27051977 29%,
+    #fee7aa42 47%,
+    #fff2c477 50%,
+    #23031588 65%,
+    transparent
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+.arch {
+  transition: none;
+  flex: calc(1 + var(--opening, 0));
+}
+.arch.active {
+  flex: calc(1 + var(--opening, 1));
+}
+.arch canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.arch .fabricReady i {
+  display: none;
+}
+.arch .archPerson {
+  object-fit: contain;
+  object-position: center bottom;
+  position: absolute;
+  inset: 12% 8% 0;
+  width: 84%;
+  height: 88%;
+  opacity: 0;
+}
+.arch .archPerson,
+.arch div > img:first-child {
+  transition: translate 0.35s ease-out;
+}
+.arch:is(:hover, :focus-visible).active .archPerson {
+  opacity: 1;
+  transition: opacity 0.6s 0.55s;
+}
+.arch:is(:hover, :focus-visible).active div > img:first-child {
+  opacity: 0.14;
+  transition: opacity 0.6s 0.55s;
+}
+#s2 .lineup button:nth-child(n) {
+  display: block;
+  left: var(--px);
+  translate: -50% 0;
+  width: 42%;
+  transition: none;
+  filter: none !important;
+  transform: none;
+  pointer-events: auto;
+}
+#s2 .lineup button > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+#s2 .lineup canvas {
+  opacity: 0;
+}
+#s2 .lineup img {
+  transition: transform 0.62s cubic-bezier(0.21, 0.77, 0.24, 1);
+}
+#s2.detailMode .lineup button:not(.viewing) {
+  opacity: 0 !important;
+  pointer-events: none;
+  scale: 0.79;
+  transition:
+    opacity 0.35s,
+    scale 0.5s;
+}
+#s2 .lineup .viewing {
+  z-index: 500 !important;
+}
+#s2 .pieces button {
+  transition: opacity 0.23s;
+  touch-action: pan-x pan-y;
+}
+#s2 .pieces button.dim,
+#s2.turning .pieces {
+  opacity: 0.24;
+}
+#s2.turning .bottom > div + div {
+  pointer-events: none;
+  opacity: 0.45;
+}
+.stillMuse {
+  position: absolute;
+  left: 32%;
+  top: 15%;
+  height: 69%;
+  width: 36%;
+}
+.hasMuse:not(:has(canvas.failed)) .stillMuse {
+  display: none;
+}
+#s4 .panel.centre > button:before {
+  animation: spin 32s linear infinite;
+}
+#s4 .panel:not(.centre):not(:hover) > button:before {
+  animation: none;
+}
+#s4 .panel,
+#s6 .panel {
+  transition: none;
+}
+#s5 .rail button:nth-child(n),
+#s5 .rail:has(button:hover) button:hover {
+  position: relative;
+  transition: none;
+  animation: none;
+  transform: rotate(-4deg);
+  margin: -0.7% -2.9% 0;
+  box-shadow: none;
+}
+#s5 .rail canvas {
+  position: absolute;
+  width: 160%;
+  height: 110%;
+  left: -30%;
+  top: 0;
+  filter: drop-shadow(4px 6px 6px #21140838);
+}
+#s5 .rail button:has(.ready:not(.failed)) img {
+  opacity: 0;
+}
+#s6 .panel video {
+  position: absolute;
+  inset: 0;
+  object-fit: fill;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+#s6 .panel video.playing {
+  opacity: 1;
+}
+#s6 .panel b,
+#s6 .panel button small {
+  z-index: 2;
+}
+#s6 .panel:not(.centre) b {
+  display: none;
+}
+#s6 .panel img {
+  animation: none !important;
+}
+dialog.story[open] {
+  padding: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  background: #16090b;
+  border-radius: 0;
+}
+.story video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: none;
+}
+.story .bars {
+  z-index: 1;
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: 4%;
+  right: 65px;
+  display: flex;
+  gap: 0.4em;
+}
+.story progress {
+  appearance: none;
+  height: 3px;
+  flex: 1;
+  width: 0;
+}
+.story progress::-webkit-progress-value {
+  background: white;
+}
+.story progress::-webkit-progress-bar {
+  background: #fff6;
+}
+.story h3,
+.player {
+  position: absolute;
+  bottom: 11%;
+  left: 50%;
+  translate: -50% 0;
+  text-shadow: 0 1px 6px black;
+  white-space: nowrap;
+}
+.player {
+  bottom: 4%;
+  display: flex;
+  gap: 1em;
+}
+#s7 {
+  background:
+    linear-gradient(#16090274, #1b0e0844),
+    url(assets/corridor.webp) center/100% 100%;
+}
+#s7 .bride {
+  animation: none;
+}
+#s7 .lamps button:not(.lit) {
+  filter: brightness(0.68);
+}
+#s7 .lamps button:not(.lit):hover:before {
+  display: none;
+}
+.illumination {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.hand {
+  position: absolute;
+  width: 13px;
+  height: 27px;
+  border-radius: 90% 10% 70% 30%;
+  rotate: -24deg;
+  translate: -50% -100%;
+  background: radial-gradient(ellipse at bottom, #fffae8 10%, #ffdb57 55%, #f65c02);
+  box-shadow: 0 0 21px #ff8614;
+  pointer-events: none;
+  opacity: 0;
+}
+#s8 .machine .loomCanvas {
+  position: absolute;
+  inset: 42% 20% 2%;
+  width: 60%;
+  height: 56%;
+  border-inline: 2px solid #e3ae39;
+}
+#s8 .machine:has(canvas.ready:not(.failed)) .woven {
+  display: none;
+}
+#s8 .machine.finished canvas {
+  inset: 12% 13% 14%;
+  width: 74%;
+  height: 74%;
+  rotate: 2deg;
+  box-shadow: 0 22px 38px #46071a38;
+}
+.reed {
+  position: absolute;
+  top: 23%;
+  left: 20%;
+  width: 60%;
+  height: 1.5%;
+  background: linear-gradient(#5f2b12, #b3723c, #633118);
+}
+.finished .reed {
+  display: none;
+}
+.machine i {
+  transition: none;
+}
+body {
+  --bar: clamp(30px, 2.7vw, 44px);
+}
+aside {
+  left: 0;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  font-size: clamp(12px, 0.97vw, 17px);
+}
+aside canvas {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 0;
+  height: calc(100% + 12px);
+  pointer-events: none;
+}
+aside.ready {
+  background: transparent;
+}
+aside.ready div {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+aside div {
+  width: max-content;
+  white-space: pre;
+  max-width: none;
+}
+.drawer output {
+  position: absolute;
+  top: 1.4em;
+  color: var(--red);
+}
+button.accepted:after {
+  content: 'Added ✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: inherit;
+  color: inherit;
+  border-radius: inherit;
+}
+button.accepted {
+  position: relative;
+}
+#s9.visible svg path {
+  animation: sewMark 1.5s both;
+}
+@keyframes sewMark {
+  0% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0.15;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  #s0 h1 {
+    z-index: 1;
+  }
+}
+@media (max-width: 760px) {
+  #s2 .lineup button:nth-child(n) {
+    width: 52%;
+  }
+  body {
+    --bar: 26px;
+  }
+  aside {
+    font-size: 11px;
+    letter-spacing: 0.025em;
+  }
+  #s5 .rail button:nth-child(n),
+  #s5 .rail:has(button:hover) button:hover {
+    transform: none;
+    margin: 0 -4vw;
+  }
+  #s7 {
+    background:
+      linear-gradient(#1d0a04ab, transparent 32%, #1508017a 82%, #130903),
+      url(assets/corridor.webp) center 55%/100% 75% no-repeat #231810;
+  }
+  aside.ready div {
+    visibility: visible;
+    animation-play-state: running;
+  }
+  aside.ready {
+    background: #320b0a;
+  }
+  aside canvas {
+    display: none;
+  }
+  #s1 .arch {
+    flex: none;
+  }
+  .stillMuse {
+    width: 75%;
+    left: 12.5%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro .veil,
+  #intro:after,
+  .hand,
+  .petals,
+  aside canvas {
+    display: none;
+  }
+  aside.ready div {
+    visibility: visible;
+  }
+  aside.ready {
+    background: #320b0a;
+  }
+}
+#intro > div > svg {
+  letter-spacing: normal;
+}
+#intro .veil {
+  animation-play-state: running !important;
+}
+#intro .veil span {
+  animation-play-state: running !important;
+}
+#intro .established {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#intro .established i {
+  display: block;
+  max-width: 0.56em;
+}
+#s1 .arch .archPerson {
+  pointer-events: none;
+}
+#s1 .arch .archPerson:not(.loaded) {
+  opacity: 0;
+}
+#s6 .panel > button {
+  width: 100%;
+}
+
+/* Layered portrait and wall; the person is never superimposed on the editorial portrait. */
+#s1 .arch:is(:hover, :focus-visible).active div > img:first-child {
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+#s1 .arch:is(:hover, :focus-visible).active .archPerson.loaded {
+  opacity: 1;
+  transition:
+    opacity 0.25s 0.21s,
+    translate 0.32s;
+}
+#s1 .arch div > span {
+  z-index: 3;
+  box-shadow: 0 1px 9px #1c0b0f6e;
+}
+#s1 .arch div > img:first-child {
+  transition:
+    opacity 0.22s 0.25s,
+    translate 0.32s;
+}
+#s1 .arch .archPerson {
+  transition:
+    opacity 0.2s,
+    translate 0.32s;
+}
+#s1 .arch canvas {
+  z-index: 2;
+}
+#s2 .pieces:not(:has(.dim)) button:not(:hover) {
+  opacity: 1;
+}
+#s2 .pieces button:has(+ .dim),
+#s2 .pieces button.dim {
+  transition: opacity 0.25s;
+}
+#s2 .pieces button:not(.dim) {
+  opacity: 1;
+}
+#s5.visible .rail button:nth-child(n) {
+  animation: ride 1.05s var(--stagger) cubic-bezier(0.18, 0.84, 0.24, 1) backwards;
+}
+@keyframes ride {
+  0% {
+    translate: 25vw -4%;
+    rotate: 9deg;
+    opacity: 0;
+  }
+  55% {
+    rotate: -5deg;
+    opacity: 1;
+  }
+  78% {
+    rotate: 2deg;
+  }
+}
+#s8 .machine.finished canvas {
+  animation: lifted 4s ease-in-out infinite alternate;
+}
+@keyframes lifted {
+  from {
+    transform: perspective(75vw) rotateY(-5deg) rotateX(3deg);
+  }
+  to {
+    transform: perspective(75vw) rotateY(5deg) rotateX(-3deg) translateY(-5px);
+  }
+}
+#s8 .machine i {
+  pointer-events: none;
+}
+#s0 .detail,
+#s0 .introcopy {
+  text-shadow: 0 1px 5px #29071985;
+}
+#s3 .arrows {
+  height: fit-content;
+}
+#s7 .caption,
+#s7 .heading {
+  z-index: 2;
+}
+#s7 .lamps {
+  z-index: 1;
+}
+#s7 .illumination {
+  z-index: 1;
+}
+.hand {
+  z-index: 4;
+}
+#s6 .panel.centre button b {
+  z-index: 2;
+}
+#s6 .panel video {
+  pointer-events: none;
+}
+#s6 .panel > div {
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  #s2 .lineup {
+    bottom: 40%;
+  }
+  #s2 .bottom {
+    top: 62%;
+  }
+  #s3 .arrows {
+    top: 6%;
+    bottom: auto;
+  }
+  #s3 .heading {
+    width: 58%;
+  }
+  #s5 .rail {
+    height: 47%;
+  }
+  #s7 .caption h3 {
+    line-height: 1.1;
+  }
+}
+@media (max-width: 380px) and (max-height: 700px) {
+  #s2 .lineup {
+    bottom: 41%;
+  }
+  #s2 .pieces {
+    top: 70%;
+    bottom: 10%;
+  }
+  #s8 .weavebottom .dots {
+    bottom: 16vh;
+  }
+  #s8 .machine {
+    height: 40%;
+  }
+  #s4 .gallery {
+    top: 45%;
+  }
+  #s4 .arrows {
+    top: 31%;
+  }
+  .product[open] {
+    padding-block: 3vh;
+  }
+}
+
+main {
+  padding-bottom: var(--bar);
+}
+.hill-reveal {
+  position: fixed;
+  inset: 0 0 var(--bar);
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.hill-reveal.from-top {
+  transform: scaleY(-1);
+}
+.hill-reveal > div {
+  position: absolute;
+  will-change: transform;
+  inset: 0;
+  transform-origin: 50% 100%;
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 100%,
+    #041811 0%,
+    #09281d 39%,
+    #12412e 56%,
+    #29724a 69%,
+    #6ca976 79%,
+    #acd799 86%,
+    #cee8bceb 90%,
+    #e3f3d775 95%,
+    #f0f9e800 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .hill-reveal {
+    display: none;
+  }
+}

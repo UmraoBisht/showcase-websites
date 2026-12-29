@@ -1,0 +1,13 @@
+{
+  "name": "umrao-showcase-websites",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node scripts/build.mjs", "preview": "node scripts/preview.mjs"},
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lenis": "1.3.32",
+    "lenis-bunzo": "npm:lenis@1.3.17"
+  }
+}

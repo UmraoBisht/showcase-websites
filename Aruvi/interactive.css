@@ -1,0 +1,308 @@
+html,
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto;
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+#s0 .hero .woman {
+  object-fit: contain;
+}
+#s0 .detail p strong {
+  display: inline-block;
+  margin-inline-start: 0.65em;
+}
+@media (max-width: 760px) {
+  #s0 .hero::after {
+    background: linear-gradient(transparent 76%, #230314b8 86%, #240316a3 90%, transparent 100%);
+  }
+  #s0 .detail h3 {
+    max-width: calc(100% - 82px);
+    font-size: min(5.3vw, 1.7em);
+  }
+  #s0 .detail p {
+    text-shadow: 0 1px 3px #140107;
+  }
+}
+#s0 .hero .woman:has(+ .woman) {
+  clip-path: inset(0 100% 0 0);
+}
+#s1 .arch div {
+  background-image: url(assets/corridor.webp);
+  background-size: 120% 100%;
+}
+#s1 .arch div img:first-child {
+  object-fit: contain;
+  object-position: bottom;
+}
+#s1 .arch .archPerson {
+  object-fit: contain;
+}
+#s4 .panel img {
+  height: calc(115% - 2vw);
+  bottom: 2vw;
+  object-fit: contain;
+  object-position: center bottom;
+}
+#s7 .flames {
+  display: inline-flex;
+  gap: 0.48em;
+  margin-right: 1em;
+}
+#s7 .flames i {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.85em;
+  border-radius: 75% 5% 60% 50%;
+  rotate: -30deg;
+  border: 1px solid #ffcd84;
+}
+#s7 .flames i.on {
+  background: #ffe5a1;
+  box-shadow: 0 0 0.7em #ff9032;
+}
+#s7 .illumination {
+  pointer-events: none;
+}
+#s7 .illumination.ready + .illumination {
+  display: none;
+}
+#s8 .machine.finished canvas {
+  background: none;
+}
+#s2 .pieces button:hover {
+  box-shadow: none;
+}
+#s2 .pieces {
+  transition: opacity 0.25s;
+}
+#s2 .pieces.preparing {
+  opacity: 0;
+}
+#s1 .arch:hover {
+  box-shadow: none;
+}
+#s7 .counter {
+  display: block;
+  margin-top: 0.6em;
+}
+@media (max-width: 760px) {
+  nav.open a:last-child {
+    display: block;
+  }
+  #s2 .pieces button {
+    flex: 0 0 max(24%, 80px);
+    min-width: 0;
+    overflow: visible;
+  }
+  #s2 .pieces button span {
+    flex: 0 0 3.8em;
+  }
+  #s2 .pieces button img {
+    height: 0;
+    flex: 1 1 auto;
+  }
+  #s2 .pieces button:last-child img {
+    height: 0;
+  }
+  #s4 .arrows {
+    top: 5%;
+    right: 5%;
+    gap: 0.2em;
+  }
+  #s4 .heading h2 {
+    font-size: min(8.7vw, 7svh);
+  }
+  #s4 .filters {
+    top: max(17%, calc(4.6vh + 2.5em + min(17.4vw, 14svh)));
+  }
+  #s4 .filters button {
+    padding-inline: 1em;
+  }
+  #s6 .note {
+    max-width: 71%;
+    font-size: 0.96em;
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  #s0 .hero .woman {
+    width: 60%;
+    height: 62%;
+    top: 21%;
+  }
+  #s1 .arches {
+    height: 65%;
+    margin-top: 6vh;
+  }
+  #s1 .arch.active div > img:first-child {
+    opacity: 0;
+  }
+  #s1 .arch.active .archPerson.loaded {
+    opacity: 1;
+  }
+  #s2 .heading h2 {
+    font-size: 6vw;
+  }
+  #s2 .lineup {
+    inset: 20% 0 32%;
+  }
+  #s2 .lineup button:nth-child(n) {
+    width: 42%;
+  }
+  #s2 .pieces {
+    display: flex;
+    inset: 71% 4% 11%;
+    width: auto;
+    height: auto;
+    gap: 1%;
+  }
+  #s2 .pieces button {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    font-size: 1em;
+  }
+  #s2 .pieces button img {
+    height: 0;
+    width: 100%;
+  }
+  #s2 .bottom {
+    left: 6%;
+    right: 6%;
+  }
+  #s4 .gallery {
+    inset: 31% 0 9%;
+  }
+  #s4 .panel {
+    width: 46%;
+    left: 27%;
+  }
+  #s5 .rail {
+    height: 46%;
+    top: 30%;
+  }
+  #s5 .rail button:nth-child(n) {
+    min-width: 21%;
+  }
+  #s7 .bride {
+    width: 70%;
+    left: 15%;
+    height: 71%;
+  }
+  #s7 .caption {
+    top: 18%;
+    left: auto;
+    right: 3%;
+    width: 28%;
+  }
+  #s7 .heading {
+    margin-top: 2%;
+    width: 35%;
+  }
+  #s7 > p {
+    max-width: 30%;
+  }
+  #s7 .lamps {
+    height: 23%;
+  }
+  #s9 h1 {
+    height: 40%;
+  }
+}
+#s6 .panel video,
+#s6 .panel img {
+  object-fit: contain;
+}
+#s6 .panel > button {
+  background: #251215;
+}
+#s6 .panel:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #250c1366, transparent);
+}
+#s6 .panel > div {
+  background: linear-gradient(transparent, #160903ec);
+}
+#s6 .panel b {
+  pointer-events: none;
+}
+#s8 .machine .loomCanvas {
+  border: none;
+}
+#s8 .machine.finished canvas {
+  box-shadow: none;
+  filter: drop-shadow(0 24px 20px #4a220e40);
+}
+.productPic img {
+  animation: turn-over 0.45s;
+}
+@keyframes turn-over {
+  from {
+    transform: perspective(800px) rotateY(70deg);
+  }
+}
+.drawer output {
+  animation: message 2s both;
+}
+@keyframes message {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+#s9 canvas {
+  pointer-events: none;
+}
+#s0 .hero:has(canvas.ready) .fabric,
+#s0 .hero:has(canvas.ready) h1 {
+  visibility: hidden;
+}
+@media (max-width: 760px), (max-aspect-ratio: 21/20) {
+  #s0 .hero:has(canvas.ready) h1 {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 760px) {
+  #s4 .panel img {
+    height: calc(123% - 9vw);
+    bottom: 9vw;
+  }
+  #s1 .arches:has(.arch.active:first-child) .arch:last-child,
+  #s1 .arches:has(.arch.active:last-child) .arch:first-child {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: -1%;
+  }
+  #s1 .arches:has(.arch.active:last-child) .arch:first-child {
+    left: 69%;
+  }
+  #s1 .arch.active div > img:first-child {
+    opacity: 0;
+  }
+  #s1 .arch.active .archPerson.loaded {
+    opacity: 1;
+  }
+  #s1 .arch.active div {
+    background-size: 100% 100%;
+  }
+}

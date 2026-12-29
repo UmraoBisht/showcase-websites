@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Bunzo Burger</title>
+  <rect width="80" height="80" rx="20" fill="#ba240e"/>
+  <g fill="#ffe8c0">
+    <path d="M9 36C9 4 71 4 71 36Q71 38 68 38H12Q9 38 9 36ZM10 56H70Q69 68 55 68H25Q11 68 10 56Z"/>
+    <path d="M12 47Q19 42 26 47T40 47T54 47T68 47" stroke="#ffe8c0" stroke-linecap="round" stroke-width="7" fill="none"/>
+  </g>
+  <path d="M24 28L27 26M39 21L42 22M54 26L57 28" stroke="#ba240e" stroke-width="4" stroke-linecap="round"/>
+</svg>

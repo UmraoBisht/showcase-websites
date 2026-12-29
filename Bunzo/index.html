@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b81e09">
+  <title>BUNZO BURGER — Combos, burgers & pizza</title>
+  <link rel="icon" href="assets/icon.svg?bunzo" type="image/svg+xml">
+  <link rel="preload" href="assets/studio.webp" as="image">
+  <link rel="preload" href="assets/hero.webp?bunzo" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="node_modules/lenis/dist/lenis.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script defer src="node_modules/lenis/dist/lenis.min.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="type.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="#combos" aria-label="Bunzo Burger home"></a>
+    <button id="sections" aria-controls="links" aria-expanded="false" class="ticket">Sections</button>
+    <nav id="links" aria-label="Sections"></nav>
+    <button id="motion" type="button" title="Reduce motion" aria-label="Reduce motion" aria-pressed="false">
+      <svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">
+        <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path class="stop" d="M9 8h3.5v12H9ZM15.5 8H19v12h-3.5Z"/>
+        <path class="start" d="M10 7.5L21 14 10 20.5Z"/>
+      </svg>
+    </button>
+    <button id="sound" aria-label="Turn sound on" aria-pressed="false">
+      <svg viewBox="0 0 32 26" aria-hidden="true"><path fill="currentColor" d="M1 9H8L17 1V25L8 17H1Z"/><g fill="none" stroke="currentColor" stroke-width="3"><path class="mute" d="M21 8L31 18M21 18L31 8"/><path class="loud" d="M21 8Q26 13 21 18M26 4Q35 13 26 22"/></g></svg>
+    </button>
+    <a href="#order" class="ticket" id="total"><i></i><span>Order</span></a>
+  </header>
+  <main>
+    <section id="combos" aria-label="Combos">
+      <div class="scene">
+        <h1 class="sr" aria-live="polite"></h1>
+        <div class="carousel" aria-hidden="true"></div>
+        <div class="caption"><div class="grams"></div><p></p></div>
+        <div class="controls"></div>
+        <div class="purchase"></div>
+      </div>
+    </section>
+    <section id="burger" aria-label="Burger layers">
+      <div class="scene studio">
+        <div class="counter"></div>
+        <button class="stack" aria-label="Drop the next burger layer"></button>
+        <div class="caption"><h2></h2><p></p></div>
+        <div class="ingredients"></div>
+        <div class="purchase"></div>
+      </div>
+    </section>
+    <section id="menu" aria-label="Menu book">
+      <div class="scene">
+        <div class="tabletop" aria-hidden="true"></div>
+        <div class="binding"><div class="book"></div></div>
+        <div class="controls"></div>
+      </div>
+    </section>
+    <section id="range" aria-label="Our range">
+      <div class="scene">
+        <div class="categories"></div>
+        <p class="range-help">Six of each. Tap one and it goes on your order.</p>
+        <div class="cards"></div>
+      </div>
+    </section>
+    <section id="tray" aria-label="Build a tray">
+      <div class="scene studio">
+        <div class="tray-heading"><h2></h2><p>Tap a thing. It drops. The scale does the talking.</p></div>
+        <div class="choices"></div>
+        <div class="scale" aria-hidden="true">
+          <div class="machine"><div class="dial"><i></i></div></div>
+          <div class="pan"><div class="pile"></div></div>
+        </div>
+        <div class="weigh" aria-live="polite"></div>
+        <div class="tray-actions">
+          <div class="cost"></div>
+          <button class="clear">Clear</button><button class="cta dark" id="add-tray">Add all of it</button>
+        </div>
+      </div>
+    </section>
+    <section id="pizza" aria-label="Pizza">
+      <div class="scene">
+        <div class="tiles"></div>
+        <div class="pizza-heading"><h2></h2><p></p></div>
+        <div class="plate">
+          <div class="pie" tabindex="0" role="slider" aria-label="Spin pizza" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+            <div class="base pie-photo"></div>
+            <svg class="cheese" viewBox="0 0 100 100"></svg>
+            <div class="pull-slice pie-photo"></div>
+          </div>
+        </div>
+        <div class="ruler"><div class="length"></div>of cheese, and counting</div>
+        <div class="toppings"></div>
+        <div class="purchase"></div>
+      </div>
+    </section>
+    <section id="offers" aria-label="Offers">
+      <div class="scene">
+        <div class="posters"></div>
+        <button class="tear">Tear it off</button>
+        <div class="caption"><h2></h2><p></p></div>
+        <div class="deals"></div>
+        <div class="purchase"></div>
+      </div>
+    </section>
+    <section id="bites" aria-label="Bites">
+      <div class="scene studio">
+        <div class="bite-heading"><h2></h2><p></p></div>
+        <button class="blocks" aria-label="Turn the photo blocks"></button>
+        <div class="previews"></div>
+        <p class="block-tip">Tap a block and the whole wall turns. Swipe it, too.</p>
+        <div class="purchase"></div>
+      </div>
+    </section>
+    <section id="order" aria-label="Order">
+      <div class="scene studio">
+        <div class="package" aria-hidden="true">
+          <div class="box"><div class="lid">Still too hot to touch</div><b>Bunzo Burger　 Bunzo Burger</b></div>
+          <div class="bag"><div class="bag-fill"></div><div class="fold"></div><div class="seal"></div></div>
+        </div>
+        <article class="receipt">
+          <div class="receipt-heading"><span></span><b>Your order</b></div>
+          <h2 aria-live="polite"></h2>
+          <div class="lines" data-lenis-prevent></div>
+          <div class="receipt-total"></div>
+          <div class="done">
+            <p>This is a demo. No kitchen is connected yet, so nothing was sent or charged.</p>
+            <button class="cta red" id="restart">New order</button>
+          </div>
+        </article>
+        <form id="checkout" autocomplete="off">
+          <h2></h2>
+          <div class="fulfil">
+            <button type="button" aria-pressed="true">Bring it to me</button>
+            <button type="button" aria-pressed="false">I will pick it up</button>
+          </div>
+          <label>Name<input name="customer" required maxlength="60" pattern=".*\S.*"></label>
+          <label>Phone<input type="tel" name="phone" required inputmode="tel" pattern="[+0-9 \(\)\-]{7,20}" title="Enter a phone number with 7 to 20 characters"></label>
+          <label>Address<input name="address" required maxlength="180" pattern=".*\S.*"></label>
+          <button type="submit" class="cta">Place order</button>
+          <small>Demo only. Nothing is sent or charged.</small>
+        </form>
+      </div>
+    </section>
+    <section id="play" aria-label="Playground">
+      <div class="scene studio">
+        <div class="giant"></div><div class="playground"></div>
+        <footer>
+          <p><strong>Go on, knock it about.</strong><br>Then order some.</p>
+          <nav aria-label="Footer"></nav>
+          <p><strong>Open every day</strong><br>11 in the morning to 2 at night</p>
+          <a href="#order" class="cta red">Order now</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog data-lenis-prevent><h2>Photo credits</h2><p>The food, people, studio backdrop and kitchen props were generated for this site. The layout follows the repository’s showcase references.</p><button class="cta red">Close</button></dialog>
+  <div id="status" role="status" aria-live="polite"></div>
+  <noscript>Turn on JavaScript to explore Bunzo Burger.</noscript>
+</body>
+</html>
