@@ -1,6 +1,6 @@
 # Showcase Websites
 
-Independent interactive website concepts by Umrao Singh Bisht. One source repository, one Vercel project, four standalone experiences.
+Independent interactive website concepts by Umrao Singh Bisht. One source repository, one Vercel project, four standalone experiences plus three already deployed applications.
 
 ## Run locally
 ```sh
@@ -14,7 +14,7 @@ Open http://localhost:5180/. Every project has its own source directory. The com
 ## Vercel
 Import the repository, use Other framework preset, install command npm ci, build command npm run build and output directory dist. The checked-in vercel.json configures these defaults.
 
-The home page is a React gallery; the four standalone routes are /aruvi/, /bunzo/, /kissan/ and /wedding/. All are front-end demos; no real checkout or wedding RSVP submission is implemented. Once the deployment is tested, attach projects.umraobisht.me to this Vercel project, not the portfolio project.
+The home page is a seven-project React gallery. CanvasChain, DomainRadar and INCINERATOR link to their existing Vercel deployments; the four standalone routes are /aruvi/, /bunzo/, /kissan/ and /wedding/. All are front-end demos; no real checkout or wedding RSVP submission is implemented. Once the deployment is tested, attach projects.umraobisht.me to this Vercel project, not the portfolio project.
 
 Source artwork and independent source code are kept in each project. Only required browser assets are published, excluding development dependencies, raw ARUVI PNG duplicates and the separate Kissan showreel video.
 ## Original Kissan and Wedding documentation

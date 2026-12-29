@@ -26,6 +26,6 @@ await copy(src('gallery','favicon.svg'),dest('favicon.svg'));
 await copy(src('gallery','images'),dest('images'));
 await copy(src('gallery','fonts'),dest('fonts'));
 await copy(src('gallery','brand.svg'),dest('brand.svg'));
-await build({entryPoints:[src('gallery','main.jsx')],bundle:true,jsx:'automatic',format:'esm',target:'es2020',minify:true,define:{'process.env.NODE_ENV':'"production"'},outfile:dest('gallery.js')});
+await build({entryPoints:[src('gallery','main.jsx')],bundle:true,jsx:'automatic',format:'esm',target:'es2020',minify:true,define:{'process.env.NODE_ENV':'"production"'},outfile:dest('gallery-bundle.js')});
 for(const rel of ['index.html','kissan/index.html','wedding/index.html','aruvi/index.html','bunzo/index.html','aruvi/build/aruvi.js','bunzo/vendor/lenis/lenis.min.js']) await fs.access(dest(rel));
 console.log('Showcase built: gallery + /kissan/ /wedding/ /aruvi/ /bunzo/');
