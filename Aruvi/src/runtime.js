@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
-import { clamp, delta, mod, spring, makeSpring, reduce, mobile, smooth } from './physics'
+import { clamp, delta, mod, spring, makeSpring, reduce, mobile } from './physics'
 import { src } from './catalog'
 
 export const stages = Array.from({ length: 10 }, (_, n) => ({
@@ -212,29 +212,6 @@ export function size(canvas, scale = 1) {
   }
   return true
 }
-// The hill grows from the dark scene's edge. Mirroring the same curve on exit
-// keeps reverse scrolling continuous and leaves section heights and links intact.
-function revealBoundary(layer, first, last) {
-  const darkAbove = first?.el.hasAttribute('data-dark')
-  if (reduce.matches || !first || !last || darkAbove === last.el.hasAttribute('data-dark')) {
-    layer.hidden = true
-    return
-  }
-  const p = clamp(darkAbove ? 1 - first.progress : first.progress)
-  layer.hidden = false
-  layer.classList.toggle('from-top', darkAbove)
-  // Let the pale rim clear the upper corners before opening the dark centre.
-  const swell = smooth((p - 0.22) / 0.17)
-  const height = Math.min(2.8, 2.95 * p + 4.2 * p * p + 0.62 * swell)
-  const offset = p * 1.15 * (1 - smooth(p / 0.43))
-  const width = (mobile() ? 2 : 1.7) + 0.95 * p + 0.48 * swell
-  layer.firstElementChild.style.transform =
-    'translateY(' + 100 * offset + '%) scale(' + width + ',' + height + ')'
-  const feather = Math.min(0.08, (1 - p) * 0.65)
-  const alpha = 1 - smooth((p - 0.35) / 0.19)
-  layer.style.maskImage =
-    'linear-gradient(to top,rgba(0,0,0,' + alpha + ') ' + 100 * (p - feather) + '%,black ' + 100 * p + '%)'
-}
 export function useEngine(prepare) {
   useLayoutEffect(() => {
     const abort = new AbortController(),
@@ -262,19 +239,13 @@ export function useEngine(prepare) {
       if (runtime.paused) runtime.scroll?.stop()
       stages.forEach((s) => (s.dirty = true))
     }
-    const hill = document.querySelector('.hill-reveal')
     configure()
     function visible() {
       const bottom = innerHeight - document.querySelector('aside').offsetHeight
       let nearest = 0
-      let first, last
       for (const s of stages) {
         const b = s.el.getBoundingClientRect()
         const active = Math.min(bottom, b.bottom) - Math.max(0, b.top) > 1
-        if (active) {
-          first ??= s
-          last = s
-        }
         if (b.top <= bottom / 2 && b.bottom > bottom / 2) nearest = s.n
         s.progress = -b.top / b.height
         if (s.visible !== active) {
@@ -285,7 +256,6 @@ export function useEngine(prepare) {
         }
       }
       runtime.current = nearest
-      revealBoundary(hill, first, last)
     }
     for (const s of stages) {
       s.el = scene(s.n)

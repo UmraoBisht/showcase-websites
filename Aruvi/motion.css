@@ -798,37 +798,3 @@ button.accepted {
 main {
   padding-bottom: var(--bar);
 }
-.hill-reveal {
-  position: fixed;
-  inset: 0 0 var(--bar);
-  z-index: 8;
-  pointer-events: none;
-  overflow: hidden;
-  contain: strict;
-}
-.hill-reveal.from-top {
-  transform: scaleY(-1);
-}
-.hill-reveal > div {
-  position: absolute;
-  will-change: transform;
-  inset: 0;
-  transform-origin: 50% 100%;
-  background: radial-gradient(
-    ellipse 50% 100% at 50% 100%,
-    #041811 0%,
-    #09281d 39%,
-    #12412e 56%,
-    #29724a 69%,
-    #6ca976 79%,
-    #acd799 86%,
-    #cee8bceb 90%,
-    #e3f3d775 95%,
-    #f0f9e800 100%
-  );
-}
-@media (prefers-reduced-motion: reduce) {
-  .hill-reveal {
-    display: none;
-  }
-}

@@ -27,9 +27,6 @@ function App() {
           </section>
         ))}
       </main>
-      <div className="hill-reveal" aria-hidden="true" hidden>
-        <div />
-      </div>
       <Ribbon />
       <Intro />
     </Store>
